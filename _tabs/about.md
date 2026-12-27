@@ -9,10 +9,6 @@ order: 4
 
 目前就读于中国传媒大学游戏设计系。
 
-<a href=" {{ '/assets/docs/resume.pdf' | relative_url }} " target="_blank">
-    点击查看 PDF
-</a>
-
 ## 我的朋友们
 
 [诈尸 Fakecorps · 个人网站](https://fakecorps.com/)
