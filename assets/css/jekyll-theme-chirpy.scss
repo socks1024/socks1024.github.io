@@ -2,276 +2,220 @@
 ---
 
 @use 'abstracts/variables' with (
-  $theme: '{{ site.theme_mode }}'
+  $theme: '{{ site.theme_mode }}',
+  $font-family-base: var(--bs-font-monospace),
+  $font-family-heading: var(--bs-font-monospace)
 );
 
-/* prettier-ignore */
-@use 'main
-{%- if jekyll.environment == 'production' -%}
-  .bundle
-{%- endif -%}
-';
+@use 'main{% if jekyll.environment == "production" %}.bundle{% endif %}';
 
-/* append your custom style below */
-
-// Socks1024 · Chirpy 7.6
-// 在这个文件中调整配色和间距。上方两段 @use 负责载入 Chirpy 的原始样式。
-// _config.yml 中 theme_mode 留空会跟随系统，设为 dark 会固定深色。
-
-:root,
-:root[data-bs-theme="light"] {
-  --socks-blue: #3465a3;
-  --socks-line: #dfe5ee;
-  --socks-accent: #4b80ce;
-  --socks-wash: #e3edfc;
-  --socks-summary: #536379;
-  --socks-title: #1b2430;
-  --sidebar-bg: #f5f7fa;
-  --sidebar-active-color: #3465a3;
-  --sidebar-hover-bg: #e3edfc;
-  --link-color: #3465a3;
-  --toc-highlight: #3465a3;
-  --socks-font: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-  --socks-mono: "SFMono-Regular", Consolas, monospace;
+// 正文、标题和代码共用同一组本机字体。
+:root {
+  --bs-font-monospace: "Cascadia Mono", "JetBrains Mono", "Cascadia Code",
+    "SFMono-Regular", Consolas, "Liberation Mono", ui-monospace,
+    "Sarasa Mono SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace;
 }
 
-// 深色主题的主要参数
+#topbar-title, .pagination, #archives .date.day, .tag span, kbd {
+  font-family: var(--bs-font-monospace);
+}
+
+:root[data-bs-theme="light"] {
+  --link-color: #3465a3;
+  --heading-color: #1b2430;
+  --main-border-color: #dfe5ee;
+  --sidebar-bg: #f5f7fa;
+  --sidebar-hover-bg: #e3edfc;
+  --text-muted-highlight-color: #536379;
+}
+
 :root[data-bs-theme="dark"] {
-  --socks-blue: #88b4ef;
-  --socks-accent: #699cde;
-  --socks-wash: #19293f;
-  --socks-line: #292f39;
-  --socks-summary: #a7b2c3;
-  --socks-title: #e6ebf3;
+  --link-color: #88b4ef;
+  --heading-color: #e6ebf3;
   --main-bg: #12151b;
+  --main-border-color: #292f39;
   --sidebar-bg: #0e1117;
-  --main-border-color: var(--socks-line);
-  --sidebar-border-color: var(--socks-line);
-  --heading-color: var(--socks-title);
+  --sidebar-hover-bg: #19293f;
+  --sidebar-muted-color: #b4becc;
   --text-color: #ccd3df;
   --text-muted-color: #939fb1;
-  --text-muted-highlight-color: var(--socks-summary);
-  --label-color: var(--heading-color);
-  --link-color: var(--socks-blue);
-  --link-underline-color: #47668d;
-  --toc-highlight: var(--socks-blue);
-  --blockquote-border-color: var(--socks-accent);
-  --blockquote-text-color: var(--socks-summary);
+  --text-muted-highlight-color: #a7b2c3;
+  --topbar-bg: var(--main-bg);
   --card-bg: #181e27;
   --card-header-bg: #1b222f;
-  --card-hover-bg: var(--socks-wash);
-  --menu-bg: #181e27;
-  --menu-border-color: #343d4b;
-  --sidebar-btn-bg: var(--sidebar-bg);
-  --sidebar-btn-color: var(--socks-summary);
-  --sidebar-muted-color: #b4becc;
-  --sidebar-active-color: var(--socks-blue);
-  --sidebar-hover-bg: var(--socks-wash);
-  --topbar-bg: var(--main-bg);
-  --topbar-text-color: var(--socks-title);
+  --menu-bg: var(--card-bg);
+  --blockquote-text-color: var(--text-muted-highlight-color);
   --search-border-color: #343d4b;
-  --search-icon-color: var(--text-muted-color);
-  --input-focus-border-color: var(--socks-accent);
-  --tag-hover: var(--socks-wash);
-  --tag-border: #343d4b;
+  --tag-border: var(--search-border-color);
   --tag-shadow: transparent;
 }
 
-body, h1, h2, h3, h4, h5, h6 {
-  font-family: var(--socks-font);
+:root[data-bs-theme] {
+  --sidebar-active-color: var(--link-color);
+  --sidebar-border-color: var(--main-border-color);
+  --site-title-color: var(--heading-color);
+  --site-subtitle-color: var(--text-muted-highlight-color);
+  --sidebar-btn-color: var(--text-muted-highlight-color);
+  --tag-hover: var(--sidebar-hover-bg);
+  --toc-highlight: var(--link-color);
+  --input-focus-border-color: var(--link-color);
 }
 
-// 个人信息与导航。头像来源仍由 site.avatar 控制。
+// 侧栏和顶部导航
 #sidebar {
   .profile-wrapper { margin-bottom: 2.4rem; }
   #avatar {
     width: 5.4rem;
     height: 5.4rem;
-    box-shadow: 0 0 0 1px var(--socks-line);
+    box-shadow: 0 0 0 1px var(--main-border-color);
     img { width: 100%; height: 100%; object-fit: cover; }
   }
   .site-title {
-    font: 700 2rem/1.25 Arial, sans-serif;
-    color: var(--socks-title);
-    letter-spacing: -.055em;
     margin-top: 1rem;
+    font-weight: 700;
+    letter-spacing: -.035em;
   }
   .site-subtitle {
-    color: var(--socks-summary);
     font-size: .85rem;
     font-style: normal !important;
     line-height: 1.83;
-    max-width: 12em;
     word-break: keep-all;
     overflow-wrap: anywhere;
     height: auto;
   }
-  ul.nav li.nav-item {
-    a.nav-link {
-      border-radius: 3px;
-      min-height: 2.85rem;
-      font-weight: 500;
-      i { margin-right: 1.1rem; }
-      span { letter-spacing: .11em; }
-    }
-    &.active a.nav-link {
-      background-color: var(--socks-wash);
-      color: var(--socks-blue);
-      box-shadow: inset 3px 0 var(--socks-accent);
-      font-weight: 600;
-    }
+  ul li.nav-item a.nav-link {
+    border-radius: 3px;
+    min-height: 2.85rem;
+    font-weight: 500;
+    i { margin-right: 1.1rem; }
+    span { letter-spacing: .11em; }
+  }
+  ul li.nav-item.active a.nav-link {
+    box-shadow: inset 3px 0 var(--link-color);
+    font-weight: 600;
   }
   .sidebar-bottom {
     > a:not(:focus-visible), #mode-toggle:not(:focus-visible) {
       box-shadow: none;
-      background-color: transparent;
+      background: transparent;
     }
   }
 }
 
-// 保留原生面包屑、搜索框和移动菜单
-#topbar-wrapper { border-bottom: 1px solid var(--socks-line); }
+#topbar-wrapper { border-bottom: 1px solid var(--main-border-color); }
 #topbar #search { border-radius: 4px; }
-#topbar #breadcrumb span:only-child {
-  color: var(--socks-title);
+#breadcrumb span:only-child {
+  color: var(--heading-color);
   font-weight: 700;
   font-size: 1.22rem;
 }
-#topbar #breadcrumb span:only-child::before,
-#topbar-title::after {
-  display: inline-block;
+#breadcrumb span:only-child::before, #topbar-title::after {
   content: "";
+  display: inline-block;
   width: .27em;
   height: .75em;
   transform: skewX(-23deg);
-  background: var(--socks-accent);
-  box-shadow: .44em 0 color-mix(in srgb, var(--socks-accent) 50%, transparent);
+  background: var(--link-color);
+  box-shadow: .44em 0 color-mix(in srgb, var(--link-color) 50%, transparent);
 }
-#topbar #breadcrumb span:only-child::before { margin: 0 1.12em 0 .15em; }
+#breadcrumb span:only-child::before { margin: 0 1.12em 0 .15em; }
 #topbar-title::after { margin-left: .55em; }
 
-// 首页按行分隔。保留 Chirpy 自带的封面列、置顶标记和分页。
+// 首页：分类和日期在标题上方，封面随屏宽排列。
 #post-list {
   margin-top: 0;
-  .card-wrapper.card {
+  .card {
     border-radius: 0;
     padding: clamp(1.4rem, 2.1vw, 2.1rem) 0;
     &:not(:last-child) {
       margin-bottom: 0;
-      border-bottom: 1px solid var(--socks-line);
+      border-bottom: 1px solid var(--main-border-color);
     }
     .post-preview {
       background: transparent;
-      border-radius: 0;
       box-shadow: none;
       &::before { content: none; }
-      &:is(:hover, :focus-visible) .card-title { color: var(--socks-blue) !important; }
-    }
-    .card-body {
-      padding: 0;
-      .card-title {
-        margin: .55rem 0 !important;
-        padding: 0;
-        display: block;
-        overflow: visible;
-        font: 700 clamp(1.22rem, 1.6vw, 1.56rem)/1.48 var(--socks-font);
-        color: var(--socks-title) !important;
-        text-wrap: balance;
-      }
-      .post-meta {
-        order: -1;
-        margin: 0;
-        padding: 0;
-        flex-grow: 0 !important;
-        font-size: .81rem;
-        line-height: 1.6;
-        > div:first-child {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: baseline;
-          gap: .72rem;
-          > i { display: none; }
-        }
-        time { font-family: var(--socks-mono); }
-        .categories {
-          order: -1;
-          margin: 0;
-          color: var(--socks-blue);
-          font-weight: 600;
-          &::after {
-            content: "/";
-            color: var(--text-muted-color);
-            opacity: .65;
-            margin-left: .72rem;
-            font-weight: 400;
-          }
-        }
-      }
-      .card-text.content {
-        color: var(--socks-summary) !important;
-        margin-bottom: 0 !important;
-        p { font-size: .94rem; line-height: 1.82; }
-      }
+      &:is(:hover, :focus-visible) { --heading-color: var(--link-color); }
     }
     .preview-img, .preview-img img { border-radius: 5px; }
+    .card-body { padding: 0; }
+    .card-body .card-title {
+      display: block;
+      margin: .55rem 0 !important;
+      font-size: clamp(1.2rem, 1.6vw, 1.56rem);
+      font-weight: 700;
+      line-height: 1.48;
+      text-wrap: balance;
+    }
+    .card-text {
+      --text-muted-color: var(--text-muted-highlight-color);
+      margin-bottom: 0 !important;
+    }
+    .card-body .card-text.content p {
+      font-size: clamp(.89rem, 1.1vw, .94rem);
+      line-height: 1.82;
+    }
+    .post-meta {
+      order: -1;
+      flex-grow: 0 !important;
+      font-size: .81rem;
+      line-height: 1.6;
+      > div:first-child > i { display: none; }
+      .categories {
+        order: -1;
+        margin: 0;
+        color: var(--link-color);
+        font-weight: 600;
+        &::after {
+          content: "/";
+          color: var(--text-muted-color);
+          margin: 0 .72rem;
+        }
+      }
+    }
+    .card-body .post-meta > div:first-child {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+    }
+    @media (min-width: 768px) {
+      .col-md-5 { align-self: center; }
+      .col-md-7 .card-body { padding-right: 1.55rem; }
+    }
+    @media (max-width: 767.98px) {
+      .col-md-7 .card-body { padding-top: 1.1rem; }
+    }
   }
 }
 
-@media (min-width: 768px) {
-  #post-list .card .col-md-7 .card-body { padding-right: 1.55rem; }
-}
-@media (max-width: 767.98px) {
-  #post-list .card-wrapper.card {
-    .col-md-7 .card-body { padding-top: 1.1rem; }
-    .card-body .card-text.content p { font-size: .89rem; }
-    .card-body .card-title { font-size: 1.2rem; }
-  }
-}
-
-// 侧栏、目录及文章页
+// 侧栏索引和文章页
 #panel-wrapper {
   .panel-heading {
     display: flex;
     align-items: center;
-    color: var(--socks-title);
+    color: var(--heading-color);
     gap: .8rem;
-    &::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--socks-line);
-    }
+    &::after { content: ""; flex: 1; border-top: 1px solid var(--main-border-color); }
   }
   .post-tag { border-radius: 3px; padding: .34rem .65rem; }
-  #access-lastmod {
-    ul { counter-reset: recent; }
-    li {
-      counter-increment: recent;
-      padding: .2rem 0;
-      &::before {
-        content: counter(recent, decimal-leading-zero);
-        color: var(--socks-blue);
-        font: .75rem var(--socks-mono);
-        margin-right: .72rem;
-      }
+}
+#access-lastmod {
+  li {
+    padding: .2rem 0;
+    &::before {
+      content: counter(list-item, decimal-leading-zero);
+      color: var(--link-color);
+      font-size: .75rem;
+      margin-right: .72rem;
     }
-    a { color: var(--socks-summary); }
-    a:hover { color: var(--socks-blue); }
   }
+  a:not(:hover) { color: var(--text-muted-highlight-color); }
+  a:hover { color: var(--link-color); }
 }
 main article[data-toc] > header {
-  border-bottom: 1px solid var(--socks-line);
+  border-bottom: 1px solid var(--main-border-color);
   padding-bottom: 1.55rem;
-  position: relative;
-  h1 { color: var(--socks-title); font-weight: 700; text-wrap: balance; }
-  &::after {
-    content: "";
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 3.1rem;
-    height: 2px;
-    background: var(--socks-accent);
-  }
+  background: linear-gradient(var(--link-color) 0 0) left bottom / 3.1rem 2px no-repeat;
+  h1 { font-weight: 700; text-wrap: balance; }
 }
 
